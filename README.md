@@ -1,4 +1,4 @@
-# windowsgsm-plugin-factory
+# WindowsGSM Plugin Factory
 
 A small generator for [WindowsGSM](https://windowsgsm.com/) plugins. WindowsGSM's plugin system
 expects **one GitHub repo per game** (`WindowsGSM.<Game>`), which is how the community has ended

@@ -12,6 +12,10 @@ change the shared template. See [CONTRIBUTING.md](CONTRIBUTING.md) if you want t
 
 [![Validate plugin configs](https://github.com/doubledNZ/windowsgsm-plugin-factory/actions/workflows/validate.yml/badge.svg)](https://github.com/doubledNZ/windowsgsm-plugin-factory/actions/workflows/validate.yml)
 
+## Built with this
+- [WindowsGSM.Palworld](https://github.com/doubledNZ/WindowsGSM.Palworld) — Palworld dedicated
+  server, updated for the 1.0 / World Tree release, running live
+
 ## Layout
 ```
 template/

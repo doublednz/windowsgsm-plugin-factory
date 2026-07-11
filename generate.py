@@ -3,13 +3,12 @@
 WindowsGSM plugin factory.
 
 Usage:
-    python3 generate.py games/palworld.yaml
     python3 generate.py games/valheim.yaml
     python3 generate.py --all          # regenerate every game in games/
 
 Reads a per-game YAML config, renders it against template/Plugin.cs.j2 (+ README/LICENSE/.gitignore
 templates), and writes a ready-to-push repo folder to output/WindowsGSM.<ClassName>/, following the
-same structure GitHub's "generated from ohmcodes/WindowsGSM.PluginTemplate" plugins use:
+standard WindowsGSM per-game plugin repo structure:
 
     WindowsGSM.<Game>/
         <Game>.cs/<Game>.cs

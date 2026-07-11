@@ -33,9 +33,9 @@ fine, generates without errors, and then silently fails to start someone's serve
 - [ ] **`stop_method`** — confirm whether the server actually shuts down cleanly on Ctrl+C
       (`ctrl_c`) or needs to be hard-killed (`kill`); an incorrect `ctrl_c` on a server that
       ignores it can corrupt in-progress saves
-- [ ] If you're adapting an existing MIT-licensed plugin (from ohmcodes or anyone else) rather
-      than writing the config fresh from official docs, fill in `derived_from:` so the generated
-      LICENSE keeps their copyright notice, as MIT requires
+- [ ] If you're adapting an existing MIT-licensed plugin rather than writing the config fresh
+      from official docs, fill in `derived_from:` so the generated LICENSE keeps the original
+      author's copyright notice, as MIT requires
 - [ ] Set `notes:` honestly — if you haven't tested against a live server, say so, the way
       `games/valheim.yaml` does. A config marked "unverified" that turns out fine is a minor
       inconvenience for the next person; a config marked as verified that isn't wastes someone's

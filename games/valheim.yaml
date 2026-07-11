@@ -1,0 +1,45 @@
+class_name: Valheim
+full_name: Valheim Dedicated Server
+author: doubledNZ
+description: "WindowsGSM plugin for supporting Valheim Dedicated Server"
+version: "1.0.0"
+repo_url: "https://github.com/doubledNZ/WindowsGSM.Valheim"
+color: "#7A9E7E"
+
+app_id: "896660"
+steamdb_url: "https://steamdb.info/app/896660/info/"
+login_anonymous: true
+start_path: 'valheim_server.exe'
+allows_embed_console: true
+port_increments: 3 # game port + query port + one Valheim reserves internally
+query_method: A2S
+
+defaults:
+  server_name: "My Valheim Server"
+  map: Dedicated
+  max_players: "10"
+  port: "2456"
+  query_port: "2457"
+  additional: "-crossplay -public 1"
+
+# Placeholders available: {ServerIP} {ServerPort} {ServerQueryPort} {ServerMaxPlayer} {ServerName}
+# Valheim has no built-in max-player enforcement flag and no queryport flag - Steam query port is
+# always ServerPort+1 and isn't independently settable, so ServerQueryPort isn't referenced below.
+start_params:
+  - '-name "{ServerName}"'
+  - '-port {ServerPort}'
+  - '-world "{ServerName}"'
+
+stop_method: ctrl_c
+
+# Valheim has no default/blank config file to seed like Palworld does - world settings are
+# passed entirely via launch params and stored in the save file - so no auto_config_copy here.
+auto_config_copy: null
+
+docs:
+  Valve Developer Command Line reference: https://developer.valvesoftware.com/wiki/Command_Line_Options
+  SteamDB: https://steamdb.info/app/896660/info/
+
+notes:
+  - "REFERENCE EXAMPLE ONLY: AppID (896660) and exe path are confirmed against SteamCMD/Valve docs, but the exact current launch flags (-password, -savedir, -crossplay availability) were not verified against a live 2026 server. Re-check https://valheim.fandom.com/wiki/Dedicated_servers and the game's own console output before publishing a real WindowsGSM.Valheim repo from this config."
+  - "No derived_from: this is written fresh against public Valve/SteamCMD docs, not based on any existing WindowsGSM.Valheim plugin."

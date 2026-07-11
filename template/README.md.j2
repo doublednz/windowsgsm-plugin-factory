@@ -1,0 +1,45 @@
+# WindowsGSM.{{ class_name }}
+🧩 WindowsGSM plugin that provides {{ full_name }}
+
+Generated from [{{ factory_repo_name }}]({{ factory_repo_url }}) — a shared template + per-game
+YAML config, so this plugin stays in sync with the same conventions as every other plugin built
+from this factory instead of drifting on its own.
+
+## WindowsGSM Installation
+1. Download WindowsGSM https://windowsgsm.com/
+2. Create a folder where all servers will be installed and run.
+3. Drag WindowsGSM.exe into that folder and execute it.
+
+## Plugin Installation
+1. Download the [latest release]({{ repo_url }}/releases/latest)
+2. Extract then move the **{{ class_name }}.cs** folder into the **plugins** folder
+3. OR press the puzzle-piece icon (bottom left) and install this plugin by selecting the zip file directly
+4. Click **[RELOAD PLUGINS]** or restart WindowsGSM
+5. Go to "Servers" → "Install Game Server" and find "{{ full_name }} [{{ class_name }}.cs]"
+
+## Details
+- AppID: `{{ app_id }}`
+- Start path: `{{ start_path }}`
+- Default port: `{{ defaults.port }}` / Query port: `{{ defaults.query_port }}`
+{% if auto_config_copy %}
+- On first install, this plugin automatically copies `{{ auto_config_copy.default_cfg }}` into
+  `{{ auto_config_copy.target_cfg_dir }}\{{ auto_config_copy.target_cfg_name }}` so the server
+  doesn't boot with a blank config. Existing configs are never overwritten.
+{% endif %}
+
+{% if docs %}
+## Documentation
+{% for label, url in docs.items() %}
+- {{ label }}: {{ url }}
+{% endfor %}
+{% endif %}
+
+{% if notes %}
+## Notes
+{% for note in notes %}
+- {{ note }}
+{% endfor %}
+{% endif %}
+
+## License
+MIT — see [LICENSE](LICENSE).

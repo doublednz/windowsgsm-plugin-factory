@@ -1,0 +1,53 @@
+name: Validate plugin configs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate every game config
+        run: python3 generate.py --all
+
+      - name: Check for un-rendered template tags
+        run: |
+          if grep -rlE '\{\{|\{%' output/; then
+            echo "::error::Un-rendered Jinja tags found in generated output - a template variable is probably missing from one of the games/*.yaml configs."
+            exit 1
+          fi
+
+      - name: Check for unbalanced braces in generated C# (catches template bugs)
+        run: |
+          python3 - <<'EOF'
+          import pathlib
+          import sys
+
+          failed = False
+          for cs_file in pathlib.Path("output").rglob("*.cs"):
+              if not cs_file.is_file():
+                  continue
+              text = cs_file.read_text(encoding="utf-8-sig")
+              if text.count("{") != text.count("}"):
+                  print(f"::error::Unbalanced braces in {cs_file}")
+                  failed = True
+          sys.exit(1 if failed else 0)
+          EOF
+
+      - name: Upload generated plugins as a build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-plugins
+          path: output/

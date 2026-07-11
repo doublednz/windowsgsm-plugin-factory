@@ -1,0 +1,12 @@
+# Generated plugin repos - these are build output, not source. Each one becomes
+# its own separate GitHub repo (WindowsGSM.<Game>), so they don't belong in this repo's history.
+/output/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
